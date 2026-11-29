@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090d16"><meta name="description" content="الموقع الشخصي لبلند إدريس — السياسة والتكنولوجيا والبرمجة">
+<meta name="theme-color" content="#090d16"><meta name="build-version" content="2026-11-29-11"><meta name="description" content="الموقع الشخصي لبلند إدريس — السياسة والتكنولوجيا والبرمجة">
 <title>BLAND IDRIS — Official Website</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -103,23 +103,45 @@ function googleTranslateElementInit(){new google.translate.TranslateElement({pag
 function applyGoogleTranslation(){const combo=document.querySelector('.goog-te-combo');if(!combo)return;const map={ar:'',eg:'',en:'en',fr:'fr',tr:'tr',de:'de',bad:'ku',sor:'ku'};const target=map[currentLang]??'';if(combo.value!==target){combo.value=target;combo.dispatchEvent(new Event('change'));}}
 document.getElementById('language').addEventListener('change',e=>setLanguage(e.target.value));document.getElementById('search').addEventListener('input',renderCards);document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');currentFilter=b.dataset.filter;renderCards()}));document.getElementById('year').textContent=new Date().getFullYear();const params=new URLSearchParams(location.search);const lang=params.get('lang')||'ar';document.getElementById('language').value=T[lang]?lang:'ar';setLanguage(lang);if(params.has('article'))renderArticle(params.get('article'));
 
-/* A short, quiet tactile-style tap tone for user interactions */
-let tapAudioContext;
+/* Single, iPhone-friendly tap tone. One handler only. */
+let tapAudioContext = null;
+let lastTapAt = 0;
 function playTapTone(){
- try{
-  const AudioCtx=window.AudioContext||window.webkitAudioContext;
-  if(!AudioCtx)return;
-  if(!tapAudioContext)tapAudioContext=new AudioCtx();
-  if(tapAudioContext.state==='suspended')tapAudioContext.resume();
-  const osc=tapAudioContext.createOscillator(),gain=tapAudioContext.createGain();
-  const now=tapAudioContext.currentTime;
-  osc.type='sine';osc.frequency.setValueAtTime(680,now);osc.frequency.exponentialRampToValueAtTime(520,now+.045);
-  gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.035,now+.006);gain.gain.exponentialRampToValueAtTime(.0001,now+.065);
-  osc.connect(gain);gain.connect(tapAudioContext.destination);osc.start(now);osc.stop(now+.07);
- }catch(e){}
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    if (!tapAudioContext) tapAudioContext = new AudioCtx();
+
+    const play = () => {
+      if (!tapAudioContext || tapAudioContext.state !== 'running') return;
+      const now = tapAudioContext.currentTime;
+      const osc = tapAudioContext.createOscillator();
+      const gain = tapAudioContext.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(620, now);
+      osc.frequency.exponentialRampToValueAtTime(500, now + 0.035);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.022, now + 0.004);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.052);
+      osc.connect(gain);
+      gain.connect(tapAudioContext.destination);
+      osc.start(now);
+      osc.stop(now + 0.055);
+    };
+
+    if (tapAudioContext.state === 'suspended') {
+      tapAudioContext.resume().then(play).catch(() => {});
+    } else {
+      play();
+    }
+  } catch (e) {}
 }
-document.addEventListener('click',e=>{
- const target=e.target.closest('a,button,select,.filter');
- if(target)playTapTone();
-},true);
+document.addEventListener('click', function(e) {
+  const control = e.target.closest('a, button, .filter');
+  if (!control) return;
+  const now = Date.now();
+  if (now - lastTapAt < 90) return;
+  lastTapAt = now;
+  playTapTone();
+}, true);
 </script><script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script></body></html>
