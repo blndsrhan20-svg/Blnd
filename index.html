@@ -28,6 +28,29 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
 /* Refined spacing and quieter glass surfaces */
 @media(min-width:801px){.hero-inner{max-width:790px}.section-head{margin-bottom:22px}}
 @media(max-width:560px){.hero{padding:62px 0 54px}.panel{padding:20px}.article-body{font-size:16px}}
+
+/* Site assistant */
+#siteAssistant{position:fixed;left:22px;bottom:22px;z-index:9999;font-family:'IBM Plex Sans Arabic',sans-serif}
+#assistantToggle{width:62px;height:62px;border-radius:50%;border:1px solid #e6d09b;background:linear-gradient(145deg,#f0dcae,#b99758);box-shadow:0 8px 28px #0008;display:grid;place-items:center;cursor:pointer;padding:0}
+#assistantToggle svg{width:39px;height:39px}
+#assistantToggle:focus-visible,#assistantSend:focus-visible,#assistantInput:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#assistantPanel{position:absolute;left:0;bottom:76px;width:min(350px,calc(100vw - 34px));height: min(470px,68vh);display:none;flex-direction:column;overflow:hidden;border:1px solid #d8bd8255;border-radius:20px;background:#101827f5;box-shadow:0 18px 55px #000a;backdrop-filter:blur(22px)}
+#assistantPanel.open{display:flex}
+.assistant-head{display:flex;align-items:center;gap:10px;padding:14px 15px;background:#ffffff0a;border-bottom:1px solid var(--line)}
+.assistant-avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#d8bd8220;border:1px solid #d8bd8266}
+.assistant-avatar svg{width:27px;height:27px}
+.assistant-title{flex:1;line-height:1.45}.assistant-title strong{display:block;font-size:14px}.assistant-title small{color:#aab3c1;font-size:11px}
+#assistantClose{border:0;background:transparent;color:#e8eaf0;font-size:23px;cursor:pointer;padding:4px 8px}
+#assistantMessages{padding:14px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:10px}
+.assistant-msg{max-width:88%;padding:10px 12px;border-radius:14px;font-size:13px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+.assistant-msg.bot{align-self:flex-start;background:#ffffff0d;border:1px solid #ffffff12}
+.assistant-msg.user{align-self:flex-end;background:#d8bd8224;border:1px solid #d8bd8255}
+.assistant-compose{display:flex;gap:8px;padding:11px;border-top:1px solid var(--line)}
+#assistantInput{min-width:0;flex:1;border:1px solid var(--line);border-radius:12px;background:#ffffff0b;color:white;padding:10px 12px;font:inherit;font-size:13px;outline:none}
+#assistantSend{border:0;border-radius:12px;background:var(--gold);color:#17130b;font-weight:700;padding:0 14px;cursor:pointer}
+@media(max-width:560px){#siteAssistant{left:15px;bottom:16px}#assistantToggle{width:58px;height:58px}#assistantPanel{bottom:70px;height:min(440px,65vh)}}
+@media print{#siteAssistant,#actionNotice{display:none!important}}
+
 </style></head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="./" onclick="showHome();return false">BLAND IDRIS</a><nav><a href="#about" data-t="aboutNav">من أنا</a><a href="#articles" data-t="articlesNav">المقالات</a><a href="#projects" data-t="projectsNav">المشاريع</a><a href="#contact" data-t="contactNav">تواصل</a></nav><div class="tools"><select id="language" aria-label="Language"><option value="ar">العربية</option><option value="en">English</option><option value="bad">کوردی بادینی</option></select></div></div></header>
@@ -121,6 +144,7 @@ function setLanguage(lang){
  const search=document.getElementById('search');if(search)search.placeholder=tr('search');
  document.querySelectorAll('.filter').forEach(b=>{const k=b.dataset.filter;b.textContent=tr(k==='all'?'all':k)});
  renderCards();
+ window.dispatchEvent(new Event('site-language-changed'));
  const params=new URLSearchParams(location.search);
  if(params.has('article'))renderArticle(params.get('article'));
  try{const next=new URL(location.href);next.searchParams.set('lang',currentLang);history.replaceState({},'',next)}catch(e){}
@@ -174,4 +198,16 @@ function handleTapSound(e){
 }
 document.addEventListener('pointerdown', handleTapSound, true);
 document.addEventListener('click', handleTapSound, true);
-</script></body></html>
+</script>
+<div id="siteAssistant" dir="rtl">
+ <button id="assistantToggle" type="button" aria-label="افتح مساعد الموقع" aria-expanded="false">
+  <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="12" width="32" height="27" rx="10" fill="#182338" stroke="#fff0c9" stroke-width="2"/><path d="M24 6v6" stroke="#182338" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="5" r="3" fill="#182338"/><rect x="14" y="19" width="20" height="11" rx="5" fill="#d8bd82"/><circle cx="19" cy="24.5" r="2" fill="#182338"/><circle cx="29" cy="24.5" r="2" fill="#182338"/><path d="M19 34h10" stroke="#fff0c9" stroke-width="2" stroke-linecap="round"/><path d="M8 22H4v9h5M40 22h4v9h-5" fill="none" stroke="#fff0c9" stroke-width="2" stroke-linecap="round"/></svg>
+ </button>
+ <section id="assistantPanel" aria-label="مساعد الموقع" aria-hidden="true">
+  <div class="assistant-head"><div class="assistant-avatar"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="12" width="32" height="27" rx="10" fill="#d8bd82"/><path d="M24 6v6" stroke="#d8bd82" stroke-width="3"/><circle cx="24" cy="5" r="3" fill="#d8bd82"/><circle cx="19" cy="24" r="2.5" fill="#172235"/><circle cx="29" cy="24" r="2.5" fill="#172235"/><path d="M19 33h10" stroke="#172235" stroke-width="2.5" stroke-linecap="round"/></svg></div><div class="assistant-title"><strong data-assistant-title>مساعد الموقع</strong><small data-assistant-status>متاح للمساعدة</small></div><button id="assistantClose" type="button" aria-label="إغلاق">×</button></div>
+  <div id="assistantMessages" aria-live="polite"></div>
+  <form class="assistant-compose" id="assistantForm"><input id="assistantInput" autocomplete="off" placeholder="اكتب رسالتك..." aria-label="رسالتك"><button id="assistantSend" type="submit">إرسال</button></form>
+ </section>
+</div>
+
+</body></html>
