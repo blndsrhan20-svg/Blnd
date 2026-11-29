@@ -38,6 +38,25 @@ section{padding:76px 0}
 footer{border-top-color:rgba(216,184,111,.16)}
 @media(max-width:700px){section{padding:55px 0}.hero{padding:68px 0 62px}.hero p{font-size:16px}.socials{display:grid;grid-template-columns:1fr}.socials a{width:100%}.card{min-height:0}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Glassmorphism refresh */
+:root{--glass:rgba(255,255,255,.055);--glass-border:rgba(255,255,255,.13)}
+body{background-color:#080b12;background-image:radial-gradient(ellipse at 12% 12%,rgba(83,112,160,.16),transparent 36%),radial-gradient(ellipse at 88% 30%,rgba(216,184,111,.09),transparent 34%),linear-gradient(145deg,#080b12,#101522 58%,#090c13);background-attachment:fixed}
+header{background:rgba(8,11,18,.62);backdrop-filter:blur(22px) saturate(155%);-webkit-backdrop-filter:blur(22px) saturate(155%);border-bottom:1px solid var(--glass-border)}
+.hero{background:linear-gradient(125deg,rgba(18,25,39,.56),rgba(28,25,20,.32));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--glass-border)}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.035) 48%,transparent 70%);pointer-events:none}
+.card,.box{background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025));border:1px solid var(--glass-border);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:0 16px 42px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.06)}
+.card:hover,.projects .box:hover,.stats .box:hover{background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border-color:rgba(216,184,111,.48);box-shadow:0 20px 48px rgba(0,0,0,.3),0 0 28px rgba(216,184,111,.055)}
+#contact .box{background:linear-gradient(145deg,rgba(255,255,255,.095),rgba(255,255,255,.025));border-color:rgba(216,184,111,.28)}
+.socials a{background:rgba(255,255,255,.045);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:rgba(255,255,255,.14)}
+.socials .social-mark{background:rgba(216,184,111,.16);border:1px solid rgba(216,184,111,.15)}
+.tag{background:rgba(216,184,111,.12);border:1px solid rgba(216,184,111,.17)}
+.article .box{background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025));border-color:var(--glass-border)}
+button{background:rgba(255,255,255,.045);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:rgba(216,184,111,.35)}
+.btn{box-shadow:0 8px 24px rgba(216,184,111,.12)}
+@media(max-width:700px){.card,.box{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}}
+@media(prefers-reduced-transparency:reduce){.card,.box,header,.hero,.socials a{backdrop-filter:none;-webkit-backdrop-filter:none;background:#151923}}
+
 </style></head><body><header><div class="wrap nav"><a class="logo" href="#" onclick="home()">BLAND IDRIS</a><nav><a href="#about">من أنا</a><a href="#articles">المقالات</a><a href="#projects">المشاريع</a><a href="#contact">تواصل</a></nav><button onclick="lang()">English / عربي</button></div></header><main id="main"><div class="hero"><div class="wrap"><div class="eyebrow">POLITICS · TECHNOLOGY · CODE</div><h1>بلند <span class="gold">إدريس</span></h1><p>مساحة شخصية للأفكار والتحليلات السياسية، والاهتمام بالتكنولوجيا والبرمجة وصناعة الحلول الرقمية.</p><a class="btn" href="#articles">استكشف المقالات</a><a class="btn alt" href="#about">تعرف عليّ</a></div></div>
 <section id="about"><div class="wrap about"><div><div class="eyebrow">ABOUT</div><h2>الفكرة تبدأ بسؤال.</h2><p class="muted">أنا بلند إدريس. أتابع الشأن السياسي وأهتم بفهم التحولات التي تصنع واقع المجتمعات، كما أستكشف عالم البرمجة والتقنيات الحديثة وبناء المشاريع الرقمية. هذا الموقع مساحة لنشر المقالات وتوثيق الأفكار والمشاريع.</p></div><div class="stats"><div class="box"><div class="num">01</div><small>سياسة وتحليل</small></div><div class="box"><div class="num">02</div><small>برمجة وتقنية</small></div><div class="box"><div class="num">10</div><small>مقالات افتتاحية</small></div><div class="box"><div class="num">∞</div><small>أفكار قيد التطوير</small></div></div></div></section>
 <section id="articles"><div class="wrap"><div class="head"><div class="eyebrow">LATEST WRITING</div><h2>المقالات</h2><p class="muted">مقالات سياسية وتقنية من منظور شخصي.</p></div><div class="grid" id="cards"></div></div></section>
