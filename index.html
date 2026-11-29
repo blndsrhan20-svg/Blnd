@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090d16"><meta name="build-version" content="2026-11-29-12"><meta name="description" content="الموقع الشخصي لبلند إدريس — السياسة والتكنولوجيا والبرمجة">
+<meta name="theme-color" content="#090d16"><meta name="build-version" content="2026-11-29-13"><meta name="description" content="الموقع الشخصي لبلند إدريس — السياسة والتكنولوجيا والبرمجة">
 <title>BLAND IDRIS — Official Website</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -31,7 +31,7 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
 </style></head>
 <body>
 <header><div class="wrap nav"><a class="logo" href="./" onclick="showHome();return false">BLAND IDRIS</a><nav><a href="#about" data-t="aboutNav">من أنا</a><a href="#articles" data-t="articlesNav">المقالات</a><a href="#projects" data-t="projectsNav">المشاريع</a><a href="#contact" data-t="contactNav">تواصل</a></nav><div class="tools"><select id="language" aria-label="Language"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option><option value="tr">Türkçe</option><option value="eg">المصرية</option><option value="de">Deutsch</option><option value="bad">کوردی بادینی</option><option value="sor">کوردی سۆرانی</option></select></div></div></header>
-<div id="google_translate_element" aria-hidden="true"></div><main id="home">
+<main id="home">
 <div class="hero"><div class="wrap hero-inner"><div class="eyebrow">POLITICS · TECHNOLOGY · CODE</div><h1 data-t="heroTitle">بلند <span class="gold">إدريس</span></h1><p data-t="heroText">مساحة شخصية للأفكار والتحليلات السياسية، والاهتمام بالتكنولوجيا والبرمجة وصناعة الحلول الرقمية.</p><a class="btn" href="#articles" data-t="explore">استكشف المقالات</a><a class="btn alt" href="#about" data-t="know">تعرف عليّ</a></div></div>
 <section id="about"><div class="wrap about-grid"><div class="glass panel"><div class="eyebrow">ABOUT</div><h2 data-t="aboutTitle">الفكرة تبدأ بسؤال.</h2><p class="muted" data-t="aboutText">أنا بلند إدريس. أتابع الشأن السياسي وأهتم بفهم التحولات التي تصنع واقع المجتمعات، كما أستكشف عالم البرمجة والتقنيات الحديثة وبناء المشاريع الرقمية. هذا الموقع مساحة لنشر المقالات وتوثيق الأفكار والمشاريع.</p></div><div class="stats"><div class="glass stat"><strong>01</strong><span data-t="stat1">سياسة وتحليل</span></div><div class="glass stat"><strong>02</strong><span data-t="stat2">برمجة وتقنية</span></div><div class="glass stat"><strong>10+</strong><span data-t="stat3">مقالات وأفكار</span></div><div class="glass stat"><strong></strong><span data-t="stat4">مشاريع قيد التطوير</span></div></div></div></section>
 <section id="articles"><div class="wrap"><div class="section-head"><div class="eyebrow">LATEST WRITING</div><h2 data-t="articlesTitle">المقالات والتحليلات</h2><p class="muted" data-t="articlesDesc">اقرأ مقالات مطوّلة في السياسة والتقنية.</p></div><div class="filters"><button class="filter active" data-filter="all" data-t="all">الكل</button><button class="filter" data-filter="policy" data-t="policy">سياسة</button><button class="filter" data-filter="tech" data-t="tech">تقنية</button><input id="search" class="search" type="search" placeholder="ابحث في المقالات..." data-placeholder="search"></div><div class="articles" id="cards"></div></div></section>
@@ -96,14 +96,12 @@ sor:['هاووڵاتیبوون بنەمای دەوڵەتی مۆدێرنە','گە
 let currentLang='ar',currentFilter='all';
 function tr(key){return (T[currentLang]&&T[currentLang][key])||T.ar[key]||key}
 function renderCards(){const q=document.getElementById('search').value.trim().toLowerCase();const list=A.filter(a=>(currentFilter==='all'||a.cat===currentFilter)&&(!q||(a.title+' '+a.body.join(' ')).toLowerCase().includes(q)));document.getElementById('cards').innerHTML=list.map(a=>{const i=A.indexOf(a),title=(titleTranslations[currentLang]||[])[i]||a.title;return '<article class="glass card"><div class="cover"><img loading="lazy" src="'+a.img+'" alt="'+title+'"></div><div class="card-content"><span class="tag">'+(a.cat==='policy'?tr('policy'):tr('tech'))+'</span><h3>'+title+'</h3><p>'+a.body[0].slice(0,125)+'…</p><div class="card-meta"><span>'+a.date+'</span><span>4 '+tr('minutes')+'</span></div><a class="read" translate="no" href="?article='+a.id+'&lang='+currentLang+'" target="_blank" rel="noopener">'+String(tr('read')).replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,'').trim()+' </a></div></article>'}).join('')||'<p class="muted">'+tr('noResults')+'</p>'}
-function setLanguage(lang){currentLang=T[lang]?lang:'ar';document.documentElement.lang=lang;document.documentElement.dir=['ar','eg','bad','sor'].includes(lang)?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(el=>{const k=el.dataset.t;if(T[currentLang][k])el.innerHTML=T[currentLang][k]});document.getElementById('search').placeholder=tr('search');document.querySelectorAll('.filter').forEach(b=>{const k=b.dataset.filter;b.textContent=tr(k==='all'?'all':k)});renderCards();const params=new URLSearchParams(location.search);if(params.has('article'))renderArticle(params.get('article'));applyGoogleTranslation()}
-function renderArticle(id){const a=A.find(x=>x.id===id);if(!a)return;document.getElementById('home').classList.add('hidden');document.getElementById('articlePage').classList.add('active');const i=A.indexOf(a),title=(titleTranslations[currentLang]||[])[i]||a.title;document.title=title+' | BLAND IDRIS';document.getElementById('articleContent').innerHTML='<span class="tag">'+(a.cat==='policy'?tr('policy'):tr('tech'))+'</span><h1>'+title+'</h1><div class="card-meta"><span>'+a.date+'</span><span>4 '+tr('minutes')+'</span></div><img class="article-cover" src="'+a.img+'" alt="'+title+'"><div class="article-body">'+a.body.map(p=>'<p>'+p+'</p>').join('')+'</div><div class="article-actions"><button class="iconbtn" onclick="navigator.clipboard&&navigator.clipboard.writeText(location.href)">'+(currentLang==='ar'?'نسخ رابط المقال':'Copy article link')+'</button><button class="iconbtn" onclick="window.print()">'+(currentLang==='ar'?'طباعة المقال':'Print article')+'</button></div>';window.scrollTo(0,0);applyGoogleTranslation()}
+function setLanguage(lang){currentLang=T[lang]?lang:'ar';document.documentElement.lang=lang;document.documentElement.dir=['ar','eg','bad','sor'].includes(lang)?'rtl':'ltr';document.querySelectorAll('[data-t]').forEach(el=>{const k=el.dataset.t;if(T[currentLang][k])el.innerHTML=T[currentLang][k]});document.getElementById('search').placeholder=tr('search');document.querySelectorAll('.filter').forEach(b=>{const k=b.dataset.filter;b.textContent=tr(k==='all'?'all':k)});renderCards();const params=new URLSearchParams(location.search);if(params.has('article'))renderArticle(params.get('article'));}
+function renderArticle(id){const a=A.find(x=>x.id===id);if(!a)return;document.getElementById('home').classList.add('hidden');document.getElementById('articlePage').classList.add('active');const i=A.indexOf(a),title=(titleTranslations[currentLang]||[])[i]||a.title;document.title=title+' | BLAND IDRIS';document.getElementById('articleContent').innerHTML='<span class="tag">'+(a.cat==='policy'?tr('policy'):tr('tech'))+'</span><h1>'+title+'</h1><div class="card-meta"><span>'+a.date+'</span><span>4 '+tr('minutes')+'</span></div><img class="article-cover" src="'+a.img+'" alt="'+title+'"><div class="article-body">'+a.body.map(p=>'<p>'+p+'</p>').join('')+'</div><div class="article-actions"><button class="iconbtn" onclick="navigator.clipboard&&navigator.clipboard.writeText(location.href)">'+(currentLang==='ar'?'نسخ رابط المقال':'Copy article link')+'</button><button class="iconbtn" onclick="window.print()">'+(currentLang==='ar'?'طباعة المقال':'Print article')+'</button></div>';window.scrollTo(0,0);}
 function showHome(){history.pushState({},'',location.pathname);document.getElementById('home').classList.remove('hidden');document.getElementById('articlePage').classList.remove('active');document.title='BLAND IDRIS — Official Website';window.scrollTo(0,0)}
-function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'ar',includedLanguages:'en,fr,tr,de,ku',autoDisplay:false},'google_translate_element');applyGoogleTranslation()}
-function applyGoogleTranslation(){const combo=document.querySelector('.goog-te-combo');if(!combo)return;const map={ar:'',eg:'',en:'en',fr:'fr',tr:'tr',de:'de',bad:'ku',sor:'ku'};const target=map[currentLang]??'';if(combo.value!==target){combo.value=target;combo.dispatchEvent(new Event('change'));}}
 document.getElementById('language').addEventListener('change',e=>setLanguage(e.target.value));document.getElementById('search').addEventListener('input',renderCards);document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');currentFilter=b.dataset.filter;renderCards()}));document.getElementById('year').textContent=new Date().getFullYear();const params=new URLSearchParams(location.search);const lang=params.get('lang')||'ar';document.getElementById('language').value=T[lang]?lang:'ar';setLanguage(lang);if(params.has('article'))renderArticle(params.get('article'));
 
-/* Single, iPhone-friendly tap tone. One handler only. */
+/* Clean, crisp tap sound for touch and click controls (iPhone friendly). */
 let tapAudioContext = null;
 let lastTapAt = 0;
 function playTapTone(){
@@ -111,37 +109,37 @@ function playTapTone(){
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return;
     if (!tapAudioContext) tapAudioContext = new AudioCtx();
-
+    const ctx = tapAudioContext;
     const play = () => {
-      if (!tapAudioContext || tapAudioContext.state !== 'running') return;
-      const now = tapAudioContext.currentTime;
-      const osc = tapAudioContext.createOscillator();
-      const gain = tapAudioContext.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(620, now);
-      osc.frequency.exponentialRampToValueAtTime(500, now + 0.035);
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(0.022, now + 0.004);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.052);
-      osc.connect(gain);
-      gain.connect(tapAudioContext.destination);
-      osc.start(now);
-      osc.stop(now + 0.055);
+      if (ctx.state !== 'running') return;
+      const now = ctx.currentTime;
+      const tones = [{f:1046.5,start:0,duration:0.032,level:0.045},{f:784,start:0.018,duration:0.038,level:0.026}];
+      tones.forEach(t => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(t.f, now + t.start);
+        gain.gain.setValueAtTime(0.0001, now + t.start);
+        gain.gain.exponentialRampToValueAtTime(t.level, now + t.start + 0.004);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + t.start + t.duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + t.start);
+        osc.stop(now + t.start + t.duration + 0.004);
+      });
     };
-
-    if (tapAudioContext.state === 'suspended') {
-      tapAudioContext.resume().then(play).catch(() => {});
-    } else {
-      play();
-    }
+    if (ctx.state === 'suspended') ctx.resume().then(play).catch(() => {});
+    else play();
   } catch (e) {}
 }
-document.addEventListener('click', function(e) {
-  const control = e.target.closest('a, button, .filter');
+function handleTapSound(e){
+  const control = e.target.closest('a,button,select,.filter,[role="button"]');
   if (!control) return;
   const now = Date.now();
-  if (now - lastTapAt < 90) return;
+  if (now - lastTapAt < 160) return;
   lastTapAt = now;
   playTapTone();
-}, true);
-</script><script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" async></script></body></html>
+}
+document.addEventListener('pointerdown', handleTapSound, true);
+document.addEventListener('click', handleTapSound, true);
+</script></body></html>
