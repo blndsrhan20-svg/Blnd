@@ -210,4 +210,25 @@ document.addEventListener('click', handleTapSound, true);
  </section>
 </div>
 
+<script>
+/* Accessible site helper. It answers from the site's own information; no external AI API is connected yet. */
+(()=>{
+ const toggle=document.getElementById('assistantToggle'),panel=document.getElementById('assistantPanel'),close=document.getElementById('assistantClose'),form=document.getElementById('assistantForm'),input=document.getElementById('assistantInput'),messages=document.getElementById('assistantMessages');
+ if(!toggle||!panel||!form)return;
+ const words={
+  ar:{welcome:'مرحباً! أنا مساعد موقع بلند إدريس. أستطيع إرشادك إلى المقالات والمشاريع وطرق التواصل ومعلومات الموقع.',placeholder:'اكتب رسالتك...',send:'إرسال',title:'مساعد الموقع',status:'متاح للمساعدة',about:'بلند إدريس مهتم بالسياسة والتحليل والبرمجة والتكنولوجيا وبناء المشاريع الرقمية.',articles:'ستجد المقالات والتحليلات في قسم «المقالات والتحليلات»، ويمكنك البحث والتصفية حسب السياسة أو التقنية.',projects:'يعرض قسم المشاريع اهتمامات بلند في تطوير الويب والذكاء الاصطناعي والأفكار والمنتجات الرقمية.',contact:'يمكنك التواصل عبر Instagram وFacebook وTelegram من قسم «للتواصل والتعاون».',help:'اسألني عن بلند إدريس أو المقالات أو المشاريع أو طرق التواصل.'},
+  en:{welcome:'Hello! I’m the Bland Idris website assistant. I can guide you to articles, projects, contact links, and site information.',placeholder:'Type your message...',send:'Send',title:'Website assistant',status:'Here to help',about:'Bland Idris is interested in politics, analysis, programming, technology, and building digital projects.',articles:'Find writing in Articles & Analysis. You can search and filter by politics or technology.',projects:'The Projects section covers web development, AI, ideas, and digital products.',contact:'Use the Instagram, Facebook, and Telegram links in Contact & Collaboration.',help:'Ask me about Bland Idris, articles, projects, or contact details.'},
+  bad:{welcome:'سڵاو! من یاریدەدەری ماڵپەڕی بلند إدریسم. دەتوانم ڕێنماییت بکەم بۆ بابەتەکان و پڕۆژەکان و پەیوەندی.',placeholder:'پەیامەکەت بنووسە...',send:'بنێرە',title:'یاریدەدەری ماڵپەڕ',status:'ئامادەی یارمەتیدان',about:'بلند إدریس گرنگی بە سیاسەت و شیکاری و پرۆگرامسازی و تەکنەلۆژیا و پڕۆژە دیجیتاڵییەکان دەدات.',articles:'بابەت و شیکارییەکان لە بەشی بابەتەکانن؛ دەتوانیت بگەڕێیت و بە سیاسەت یان تەکنەلۆژیا بیانپاڵێویت.',projects:'بەشی پڕۆژەکان باسی پەرەپێدانی وێب و زیرەکی دەستکرد و بیرۆکە و بەرهەمی دیجیتاڵی دەکات.',contact:'لە بەشی پەیوەندی لینکەکانی Instagram و Facebook و Telegram هەن.',help:'دەربارەی بلند إدریس یان بابەتەکان یان پڕۆژەکان یان پەیوەندی پرسیار بکە.'}
+ };
+ const lang=()=>words[window.currentLang]||words.ar;
+ function add(text,who){const el=document.createElement('div');el.className='assistant-msg '+who;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight}
+ function open(){panel.classList.add('open');panel.setAttribute('aria-hidden','false');toggle.setAttribute('aria-expanded','true');if(!messages.dataset.started){add(lang().welcome,'bot');messages.dataset.started='1'}input.focus()}
+ function shut(){panel.classList.remove('open');panel.setAttribute('aria-hidden','true');toggle.setAttribute('aria-expanded','false')}
+ toggle.addEventListener('click',()=>panel.classList.contains('open')?shut():open());close.addEventListener('click',shut);
+ function reply(s){const q=s.toLowerCase();if(/بلند|من هو|who|about|دەربارە/.test(q))return lang().about;if(/مقال|article|بابەت|بحث|search/.test(q))return lang().articles;if(/مشروع|project|پڕۆژە|ذكاء|ai|تقنية|tech/.test(q))return lang().projects;if(/تواصل|اتصال|contact|instagram|facebook|telegram|پەیوەندی/.test(q))return lang().contact;return lang().help}
+ form.addEventListener('submit',e=>{e.preventDefault();const s=input.value.trim();if(!s)return;add(s,'user');input.value='';window.setTimeout(()=>add(reply(s),'bot'),180)});
+ window.addEventListener('site-language-changed',()=>{document.querySelector('[data-assistant-title]').textContent=lang().title;document.querySelector('[data-assistant-status]').textContent=lang().status;input.placeholder=lang().placeholder;document.getElementById('assistantSend').textContent=lang().send});
+ window.dispatchEvent(new Event('site-language-changed'));
+})();
+</script>
 </body></html>
